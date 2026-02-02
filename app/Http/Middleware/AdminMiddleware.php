@@ -14,14 +14,12 @@ class AdminMiddleware
      * @param  \Closure(\Illuminate\Http\Request): (\Symfony\Component\HttpFoundation\Response)  $next
      */
     public function handle($request, Closure $next)
-{
-    if (auth()->user() && auth()->user()->role === 'admin') {
-        return $next($request);
+    {
+        if (auth()->user() && auth()->user()->role === 'admin') {
+            return $next($request);
+        }
+        
+        abort(403); // không có quyền, nhưng không logout
     }
-    auth()->logout();
-abort(403);
-
-    // abort(403); // không có quyền
-}
 
 }
